@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Cafe | Irani Chai</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Serif:wdth,wght@75,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--cream:#f4eadb;--ink:#3d2117;--brown:#43231a;--caramel:#c17f47}
+@media (prefers-color-scheme:dark){:root{--cream:#1c120d;--ink:#f4eadb}}
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+h1,h2,.logo{font-family:'Noto Serif',serif;font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:.95}
+
+header{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;background:var(--cream)}
+.logo{font-size:1.5rem;text-align:center}
+nav{display:flex;gap:28px}
+.btn{display:inline-block;padding:10px 24px;border-radius:99px;background:var(--brown);color:#f4eadb;border:1px solid #f4eadb66;font-weight:600}
+
+.story{position:relative}
+section{min-height:100svh;padding:100px 6vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+section p{max-width:34ch}
+h1,h2{font-size:clamp(2.8rem,7vw,6rem);max-width:8ch}
+.brown{background:var(--brown);color:#f4eadb}
+.caramel{background:var(--caramel);color:#2b150c}
+
+.track{position:absolute;inset:0;z-index:1;pointer-events:none}
+.stage{position:sticky;top:0;height:100svh}
+.stage svg{position:absolute;right:7vw;top:50%;translate:0 -50%;width:min(48vw,85vh);overflow:visible}
+[data-from]{opacity:0;transform:translateY(-90px);transition:.7s cubic-bezier(.3,1.3,.5,1)}
+[data-from].on{opacity:1;transform:none}
+.glass{transform-origin:200px 320px;transition:transform .8s}
+.split .glass{transform:translateX(125px) scale(.7)}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.dots{position:absolute;bottom:24px;left:6vw;display:flex;gap:6px;color:#fff;mix-blend-mode:difference}
+.dots i{width:20px;height:3px;background:currentColor;opacity:.3}
+.dots i.on{opacity:1}
+.round{width:46px;height:46px;border-radius:50%;background:#3d2117;color:#fff;border:2px solid #f4eadb;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;pointer-events:auto}
+#next{position:absolute;right:2vw;top:50%}
+.chat{position:fixed;right:2vw;bottom:20px;z-index:3}
+
+#menu ul{list-style:none;padding:0;width:min(600px,100%)}
+#menu li{padding:12px 0;border-bottom:1px solid #f4eadb33;font-size:1.3rem}
+footer{padding:80px 6vw}
+
+@media (max-width:700px){
+  nav{display:none}
+  .slide{justify-content:flex-start}
+  .stage svg{right:5vw;width:90vw;max-height:45svh;top:auto;bottom:7svh;translate:none}
+  #next{top:auto;bottom:80px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#s0">Java<br>Cafe</a>
+  <nav><a href="#s0">Irani chai</a><a href="#s3">Bun maska</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="#visit">Visit us</a>
+</header>
+
+<div class="story">
+  <div class="track"><div class="stage">
+    <svg viewBox="0 0 400 400" role="img" aria-label="Irani chai and bun maska">
+      <g data-from="5">
+        <ellipse cx="200" cy="325" rx="200" ry="44" fill="#fff"/>
+        <ellipse cx="200" cy="322" rx="160" ry="30" fill="none" stroke="#e3d5bf" stroke-width="3"/>
+      </g>
+      <g class="glass">
+        <ellipse cx="200" cy="322" rx="85" ry="15" fill="#fff" stroke="#d9c8ac"/>
+        <path d="M145 140H255L237 320H163Z" fill="#fff6" stroke="#d9c8ac" stroke-width="3"/>
+        <path d="M150 170H250L236 312H164Z" fill="#b8713a"/>
+        <ellipse cx="200" cy="170" rx="50" ry="9" fill="#e5b783"/>
+        <path d="M180 125q-18-20 0-40t0-40M220 125q-18-20 0-40t0-40" fill="none" stroke="#c9a98a" stroke-width="6" stroke-linecap="round"/>
+        <g data-from="1" fill="#8d9c54">
+          <ellipse cx="115" cy="190" rx="10" ry="18" transform="rotate(-35 115 190)"/>
+          <ellipse cx="290" cy="150" rx="10" ry="18" transform="rotate(40 290 150)"/>
+          <ellipse cx="285" cy="270" rx="10" ry="18" transform="rotate(-60 285 270)"/>
+        </g>
+      </g>
+      <g data-from="2">
+        <path d="M35 268H245C245 305 220 322 140 322S35 305 35 268Z" fill="#c4833f"/>
+        <ellipse cx="140" cy="268" rx="105" ry="16" fill="#f3d8a2"/>
+      </g>
+      <g data-from="3" fill="#ffd858">
+        <rect x="65" y="244" width="150" height="26" rx="9"/>
+        <path d="M185 265h22v18a11 11 0 0 1-22 0Z"/>
+      </g>
+      <g data-from="4">
+        <path d="M35 246C35 175 80 150 140 150S245 175 245 246Q140 262 35 246Z" fill="#d6913f"/>
+        <ellipse cx="115" cy="175" rx="42" ry="11" fill="#eeb765"/>
+        <path d="M85 205h9M150 188h9M190 215h9" stroke="#b8322a" stroke-width="7" stroke-linecap="round"/>
+        <path d="M120 222h9M175 232h9" stroke="#4f7d3a" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <g data-from="5">
+        <g class="spin">
+          <path id="ring" d="M282 80a48 48 0 1 1 96 0a48 48 0 1 1-96 0" fill="none"/>
+          <text font-size="13" font-weight="600" style="fill:var(--ink)"><textPath href="#ring" textLength="298">Authentic Irani chai, served hot •</textPath></text>
+        </g>
+      </g>
+    </svg>
+    <div class="dots"></div>
+    <button id="next" class="round" aria-label="Next section">›</button>
+  </div></div>
+
+  <section class="slide" id="s0">
+    <p><u>Irani chai by Java Cafe</u></p>
+    <h1>Made to sip.</h1>
+    <p>Authentic Irani chai: thick, milky and poured hot.</p>
+    <a class="btn" href="#menu">See the menu</a>
+  </section>
+  <section class="slide brown" id="s1">
+    <h2>Strong at heart.</h2>
+    <p>A slow brew with deep colour and a hint of cardamom.</p>
+  </section>
+  <section class="slide caramel" id="s2">
+    <h2>Soft inside.</h2>
+    <p>A sweet, fluffy bun, ready for its partner.</p>
+  </section>
+  <section class="slide" id="s3">
+    <h2>Loaded with maska.</h2>
+    <p>A generous layer of butter, right in the middle.</p>
+  </section>
+  <section class="slide brown" id="s4">
+    <h2>The perfect pair.</h2>
+    <p>Dunk the bun, take a bite, repeat.</p>
+  </section>
+  <section class="slide" id="s5">
+    <h2>Impossible to resist.</h2>
+    <p>Bun maska and Irani chai, the way they belong.</p>
+    <a class="btn" href="#visit">Visit us</a>
+  </section>
+</div>
+
+<section class="brown" id="menu">
+  <h2>On the menu</h2>
+  <ul>
+    <li>Irani chai and tea</li><li>Bun maska</li><li>Rolls</li><li>Burgers</li>
+    <li>Chinese</li><li>Falooda</li><li>Juices</li>
+  </ul>
+</section>
+
+<footer id="visit">
+  <h2>ಜಾವಾ ಕೆಫೆ</h2>
+  <p>Near Marathahalli Multiplex</p>
+  <p>Open 24 hrs</p>
+  <p><a href="tel:+911234567890">+91 12345 67890</a></p>
+</footer>
+
+<a class="chat round" href="#visit" aria-label="Contact us">☕</a>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const stage = document.querySelector('.stage');
+const dots = document.querySelector('.dots');
+dots.innerHTML = '<i></i>'.repeat(slides.length);
+let current = 0;
+
+function show(n) {
+  current = n;
+  stage.querySelectorAll('[data-from]').forEach(el => el.classList.toggle('on', n >= el.dataset.from));
+  stage.classList.toggle('split', n >= 2);
+  [...dots.children].forEach((dot, i) => dot.classList.toggle('on', i === n));
+}
+
+const observer = new IntersectionObserver(
+  entries => entries.forEach(e => e.isIntersecting && show(slides.indexOf(e.target))),
+  { threshold: 0.55 }
+);
+slides.forEach(s => observer.observe(s));
+document.querySelector('#next').onclick = () =>
+  (slides[current + 1] || document.querySelector('#menu')).scrollIntoView();
+</script>
+</body>
+</html>
